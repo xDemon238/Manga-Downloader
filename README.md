@@ -1,48 +1,35 @@
 # Manga Downloader
 
-Десктопное приложение с графическим интерфейсом для автоматизированного скачивания глав и томов манги с платформы MangaLib через API.
+A desktop app for downloading manga chapters and volumes from MangaLib through its API.
 
 ## Features
 
-* Парсинг ссылок MangaLib и автоопределение идентификаторов манги, томов и глав.
-* Пакетная загрузка нескольких глав и томов за один запуск.
-* Встроенный генератор диапазонов томов и глав для быстрого заполнения.
-* Многопоточная загрузка (GUI не зависает во время скачивания).
-* Логирование процесса загрузки и ошибок в реальном времени.
-* Поддержка горячих клавиш (Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X, Ctrl+Z, Ctrl+Y) для всех полей ввода.
+- Paste a MangaLib link: the app finds the title, volume, chapter and translation branch.
+- Batch download of several chapters and volumes in one run, with a range generator for quick input.
+- Downloads run in a background thread, so the window never freezes.
+- Live log of downloaded pages and errors.
+- Ctrl+A, C, V, X, Z and Y work in every field with any keyboard layout.
 
-## Tech Stack
+## Tech stack
 
-* Python 3.10+
-* Tkinter (встроенная библиотека GUI)
-* requests 2.31.0+
-* Pillow 10.0.0+
+- Python 3.10+
+- Tkinter: interface
+- requests: API and image downloads
+- Pillow: images in the interface
 
-## Installation & Usage
-
-1. Клонируйте репозиторий:
-   `git clone https://github.com/xDemon238/Manga-Downloader.git`
-
-2. Перейдите в директорию проекта:
-   `cd manga-downloader`
-
-3. Установите зависимости:
-   `pip install -r requirements.txt`
-
-4. Запустите приложение:
-   `python main.py`
-
-## Project Structure
+## Project structure
 
 ```text
-manga-downloader/
-├── modules/
-│   ├── download.py
-│   ├── get_api.py
-│   └── gui.py
-├── source/
-│   ├── manga_logo.png
-│   └── serpentia_logo.png
+Manga-Downloader/
 ├── main.py
-├── requirements.txt
-└── .gitignore
+├── modules/
+│   ├── download.py      Downloads the pages of a chapter
+│   ├── get_api.py       Turns a MangaLib link into API parameters
+│   └── gui.py           Window, input fields and log
+├── source/              Logos
+└── requirements.txt
+```
+
+## How it was made
+
+I wrote it myself. AI only helped with small things.
